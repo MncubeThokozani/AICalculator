@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		F46678992E44866B0017F482 /* ConfettiSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = F46678982E44866B0017F482 /* ConfettiSwiftUI */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		F466787B2E4486020017F482 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +56,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F46678992E44866B0017F482 /* ConfettiSwiftUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +117,7 @@
 			);
 			name = SwiftCalculatorApp;
 			packageProductDependencies = (
+				F46678982E44866B0017F482 /* ConfettiSwiftUI */,
 			);
 			productName = SwiftCalculatorApp;
 			productReference = F466786D2E4485FF0017F482 /* SwiftCalculatorApp.app */;
@@ -195,6 +201,9 @@
 			);
 			mainGroup = F46678642E4485FF0017F482;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F46678972E44866B0017F482 /* XCRemoteSwiftPackageReference "ConfettiSwiftUI" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F466786E2E4485FF0017F482 /* Products */;
 			projectDirPath = "";
@@ -550,6 +559,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F46678972E44866B0017F482 /* XCRemoteSwiftPackageReference "ConfettiSwiftUI" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/simibac/ConfettiSwiftUI";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.3;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F46678982E44866B0017F482 /* ConfettiSwiftUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F46678972E44866B0017F482 /* XCRemoteSwiftPackageReference "ConfettiSwiftUI" */;
+			productName = ConfettiSwiftUI;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F46678652E4485FF0017F482 /* Project object */;
 }
