@@ -9,9 +9,81 @@ import SwiftUI
 
 @main
 struct SwiftCalculatorAppApp: App {
+    let dependencyContainer = DependencyContainer.shared
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            dependencyContainer.aiFeatureDependencyContainer.view
         }
+    }
+}
+
+final class DependencyContainer {
+    static let shared = DependencyContainer()
+
+    private init() {}
+
+    public var scientificDependencyContainer: ViewProvider {
+        ScientificDependencyContainer()
+    }
+
+    public var aiFeatureDependencyContainer: ViewProvider {
+        AIFeatureDependencyContainer()
+    }
+}
+
+protocol ViewProvider {
+    var view: AnyView { get }
+}
+
+final class ScientificDependencyContainer: ViewProvider {
+    public var view: AnyView {
+        return AnyView(scientificFeatureView)
+    }
+
+    public var scientificFeatureView: some View {
+        ScientificFeatureView(viewModel: scientificFeatureViewModel)
+    }
+
+    public var scientificFeatureViewModel: ScientificFeatureViewModel {
+        ScientificFeatureViewModel(useCase: somethingUsecase)
+    }
+
+    public var somethingUsecase: SomethingUsecase {
+        SomethingUsecase(repository: somethingElseRepository)
+    }
+
+    public var somethingRepository: SomethingRepository {
+        SomethingRepository()
+    }
+
+    public var somethingElseRepository: SomethingElseRepository {
+        SomethingElseRepository()
+    }
+}
+
+final class AIFeatureDependencyContainer: ViewProvider {
+    var view: AnyView {
+        return AnyView(scientificFeatureView)
+    }
+
+    public var scientificFeatureView: some View {
+        ScientificFeatureView(viewModel: scientificFeatureViewModel)
+    }
+
+    public var scientificFeatureViewModel: ScientificFeatureViewModel {
+        ScientificFeatureViewModel(useCase: somethingUsecase)
+    }
+
+    public var somethingUsecase: SomethingUsecase {
+        SomethingUsecase(repository: somethingElseRepository)
+    }
+
+    public var somethingRepository: SomethingRepository {
+        SomethingRepository()
+    }
+
+    public var somethingElseRepository: SomethingElseRepository {
+        SomethingElseRepository()
     }
 }

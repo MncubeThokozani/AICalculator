@@ -7,10 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1AF57A7F2E461B5F00AD9E1C /* ScientificFeatureViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF57A7E2E461B5F00AD9E1C /* ScientificFeatureViewModel.swift */; };
+		1AF57A812E461B7700AD9E1C /* CalculatorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF57A802E461B7700AD9E1C /* CalculatorViewModel.swift */; };
+		1AF57A832E461B8100AD9E1C /* AIFeatureViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF57A822E461B8100AD9E1C /* AIFeatureViewModel.swift */; };
 		F46678992E44866B0017F482 /* ConfettiSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = F46678982E44866B0017F482 /* ConfettiSwiftUI */; };
-		F46678AE2E448A010017F482 /* ScientificUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46678AB2E4487390017F482 /* ScientificUI.swift */; };
-		F46678AF2E448A0A0017F482 /* AiUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46678AA2E44872A0017F482 /* AiUI.swift */; };
-		F46678B02E448A100017F482 /* CalculatorUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46678A92E4487100017F482 /* CalculatorUI.swift */; };
+		F46678AE2E448A010017F482 /* ScientificFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46678AB2E4487390017F482 /* ScientificFeatureView.swift */; };
+		F46678AF2E448A0A0017F482 /* AIFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46678AA2E44872A0017F482 /* AIFeatureView.swift */; };
+		F46678B02E448A100017F482 /* CalculatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46678A92E4487100017F482 /* CalculatorView.swift */; };
 		F46678B12E448A150017F482 /* GroqApi.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46678AD2E44875D0017F482 /* GroqApi.swift */; };
 		F46678B22E448A1B0017F482 /* Calculate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46678AC2E44874F0017F482 /* Calculate.swift */; };
 /* End PBXBuildFile section */
@@ -33,12 +36,15 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1AF57A7E2E461B5F00AD9E1C /* ScientificFeatureViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScientificFeatureViewModel.swift; sourceTree = "<group>"; };
+		1AF57A802E461B7700AD9E1C /* CalculatorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalculatorViewModel.swift; sourceTree = "<group>"; };
+		1AF57A822E461B8100AD9E1C /* AIFeatureViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIFeatureViewModel.swift; sourceTree = "<group>"; };
 		F466786D2E4485FF0017F482 /* SwiftCalculatorApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SwiftCalculatorApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F466787A2E4486020017F482 /* SwiftCalculatorAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SwiftCalculatorAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F46678842E4486020017F482 /* SwiftCalculatorAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SwiftCalculatorAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		F46678A92E4487100017F482 /* CalculatorUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalculatorUI.swift; sourceTree = "<group>"; };
-		F46678AA2E44872A0017F482 /* AiUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AiUI.swift; sourceTree = "<group>"; };
-		F46678AB2E4487390017F482 /* ScientificUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScientificUI.swift; sourceTree = "<group>"; };
+		F46678A92E4487100017F482 /* CalculatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalculatorView.swift; sourceTree = "<group>"; };
+		F46678AA2E44872A0017F482 /* AIFeatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIFeatureView.swift; sourceTree = "<group>"; };
+		F46678AB2E4487390017F482 /* ScientificFeatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScientificFeatureView.swift; sourceTree = "<group>"; };
 		F46678AC2E44874F0017F482 /* Calculate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Calculate.swift; sourceTree = "<group>"; };
 		F46678AD2E44875D0017F482 /* GroqApi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroqApi.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -113,9 +119,9 @@
 		F46678A62E4486EA0017F482 /* UI */ = {
 			isa = PBXGroup;
 			children = (
-				F46678AB2E4487390017F482 /* ScientificUI.swift */,
-				F46678AA2E44872A0017F482 /* AiUI.swift */,
-				F46678A92E4487100017F482 /* CalculatorUI.swift */,
+				F46678AB2E4487390017F482 /* ScientificFeatureView.swift */,
+				F46678AA2E44872A0017F482 /* AIFeatureView.swift */,
+				F46678A92E4487100017F482 /* CalculatorView.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -132,6 +138,9 @@
 			isa = PBXGroup;
 			children = (
 				F46678AC2E44874F0017F482 /* Calculate.swift */,
+				1AF57A7E2E461B5F00AD9E1C /* ScientificFeatureViewModel.swift */,
+				1AF57A802E461B7700AD9E1C /* CalculatorViewModel.swift */,
+				1AF57A822E461B8100AD9E1C /* AIFeatureViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -284,11 +293,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1AF57A7F2E461B5F00AD9E1C /* ScientificFeatureViewModel.swift in Sources */,
+				1AF57A832E461B8100AD9E1C /* AIFeatureViewModel.swift in Sources */,
 				F46678B22E448A1B0017F482 /* Calculate.swift in Sources */,
-				F46678B02E448A100017F482 /* CalculatorUI.swift in Sources */,
-				F46678AF2E448A0A0017F482 /* AiUI.swift in Sources */,
+				1AF57A812E461B7700AD9E1C /* CalculatorViewModel.swift in Sources */,
+				F46678B02E448A100017F482 /* CalculatorView.swift in Sources */,
+				F46678AF2E448A0A0017F482 /* AIFeatureView.swift in Sources */,
 				F46678B12E448A150017F482 /* GroqApi.swift in Sources */,
-				F46678AE2E448A010017F482 /* ScientificUI.swift in Sources */,
+				F46678AE2E448A010017F482 /* ScientificFeatureView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

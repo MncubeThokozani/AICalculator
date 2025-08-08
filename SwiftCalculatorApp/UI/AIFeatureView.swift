@@ -8,11 +8,12 @@ import SwiftUI
 import Foundation
 import ConfettiSwiftUI
 
-struct VisualMathScene: View {
-    var operatorSymbol: String?
-    var input: String
-    var value1: Double?
-    @Binding var explanation: String
+struct AIFeatureView: View {
+    @ObservedObject var viewModel: AIFeatureViewModel
+
+    init(viewModel: AIFeatureViewModel) {
+        self.viewModel = viewModel
+    }
 
     var body: some View {
         VStack {
@@ -27,10 +28,10 @@ struct VisualMathScene: View {
                 }
 
                 ScrollView(.vertical, showsIndicators: true) {
-                    Text(explanation)
-                        .font(.footnote)
-                        .padding()
-                        .foregroundColor(.black)
+//                    Text(explanation)
+//                        .font(.footnote)
+//                        .padding()
+//                        .foregroundColor(.black)
                 }
                 .frame(maxHeight: 300)
                 .background(Color.white)
@@ -39,7 +40,7 @@ struct VisualMathScene: View {
                 .padding(.top, 4)
         }
         .padding(8)
-        .background(backgroundColor(for: operatorSymbol ?? ""))
+//        .background(backgroundColor(for: operatorSymbol ?? ""))
         .cornerRadius(10)
     }
     
