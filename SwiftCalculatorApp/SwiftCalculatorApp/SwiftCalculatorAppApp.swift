@@ -11,7 +11,6 @@ import SwiftUI
 struct SwiftCalculatorAppApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
         }
     }
 }

@@ -8,12 +8,13 @@ import SwiftUI
 import Foundation
 import ConfettiSwiftUI
 
-struct VisualMathScene: View {
-    var operatorSymbol: String?
-    var input: String
-    var value1: Double?
+struct AiFeature: View {
+    // All of these should be private
+     var operatorSymbol: String?
+     var input: String
+     var value1: Double?
     @Binding var explanation: String
-
+    // this should stay public
     var body: some View {
         VStack {
             Text("Cartoon Math Explanation")
@@ -30,7 +31,7 @@ struct VisualMathScene: View {
                     Text(explanation)
                         .font(.footnote)
                         .padding()
-                        .foregroundColor(.black)
+                        .foregroundColor(.primary)
                 }
                 .frame(maxHeight: 300)
                 .background(Color.white)

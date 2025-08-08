@@ -8,44 +8,47 @@ import SwiftUI
 import Foundation
 import ConfettiSwiftUI
 
-struct ContentView: View {
-    @StateObject private var calculator = Calculator()
-    
+struct CalculatorView: View {
+    @StateObject private var calculateViewModel : CalculateViewModel
+    @StateObject private var scientificViewModel : ScientificViewModel
+    init(calculateViewModel: CalculateViewModel) {
+        self._calculateViewModel = StateObject(wrappedValue: calculateViewModel)
+    }
     var body: some View {
         NavigationStack {
             GeometryReader { geometry in
                 HStack {
                     Spacer()
-                    NavigationLink(destination: ScientificCalculator()) {
+                    NavigationLink(destination = ScientificViewModel(scientificViewModel: scientificViewModel)) {
                         Image("Scientific")
                             .resizable()
                             .frame(width: 40, height: 40)
-                            .padding(.all ,10)
+                            .padding(10)
                     }
                     .navigationBarBackButtonHidden(true)
                 }
                     
                     VStack(spacing: 0) {
                         HStack(spacing: 0) {
-                            VisualMathScene(
-                                operatorSymbol: calculator.lastOperator,
-                                input: calculator.lastVal2.map { String($0) } ?? "",
-                                value1: calculator.lastVal1,
-                                explanation: $calculator.explanationText
+                            AiFeature(
+                                operatorSymbol: calculateViewModel.lastOperator,
+                                input: calculateViewModel.lastVal2.map { String($0) } ?? "",
+                                value1: calculateViewModel.lastVal1,
+                                explanation: $calculateViewModel.explanationText
                             )
                             .frame(width: geometry.size.width * 0.6, height: geometry.size.height * 0.5)
                             
                             VStack(alignment: .trailing, spacing: 10) {
                                 
-                                Text(buildExpression(value1: calculator.value1, operator: calculator.operators, input: calculator.input))
+                                Text(calculateViewModel.buildExpression(value1: calculateViewModel.value1, operator: calculateViewModel.operators, input: calculateViewModel.input))
                                     .font(.system(size: 25, weight: .light))
                                     .frame(maxWidth: .infinity, alignment: .trailing)
                                 
-                                Text(calculator.result)
+                                Text(calculateViewModel.result)
                                     .font(.system(size: 35, weight: .bold))
                                     .foregroundColor(.blue)
                                     .frame(maxWidth: .infinity, alignment: .trailing)
-                                    .confettiCannon(trigger: $calculator.showConfetti, colors: [.red, .blue, .green], repetitions: 3, repetitionInterval: 0.2)
+                                    .confettiCannon(trigger: $calculateViewModel.showConfetti, colors: [.red, .blue, .green], repetitions: 3, repetitionInterval: 0.2)
                                 
                                 Spacer()
                             }
@@ -75,7 +78,7 @@ struct ContentView: View {
             ForEach(buttons, id: \.self) { row in
                 HStack(spacing: 10) {
                     ForEach(row, id: \.self) { symbol in
-                        Button(action: { calculator.handleButtonPress(symbol) }) {
+                        Button(action: { calculateViewModel.handleButtonPress(symbol) }) {
                             Text(symbol)
                                 .font(.system(size: 20))
                                 .frame(maxWidth: .infinity, minHeight: 55)
@@ -91,6 +94,7 @@ struct ContentView: View {
 
 struct ContentView_Previews: PreviewProvider{
     static var previews: some View{
-        ContentView()
+        let calculateViewModel: CalculateViewModel = CalculateViewModel()
+        CalculatorView(calculateViewModel: calculateViewModel)
     }
 }

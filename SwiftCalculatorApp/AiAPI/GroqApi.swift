@@ -9,10 +9,10 @@ import Foundation
 
 
 class GroqApi{
-    let groqApiKey = ProcessInfo.processInfo.environment["Groq_Api_Key"] ?? ""
-
+    private let groqApiKey = ProcessInfo.processInfo.environment["Groq_Api_Key"] ?? ""
     
-    func fetchGroqAi(prompt: String, completion: @escaping (String) -> Void){
+    
+    func fetchGroqAi(prompt: String, completion: @escaping (String) -> Void) {
         let url = URL(string: "https://api.groq.com/openai/v1/chat/completions")!
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
@@ -29,7 +29,7 @@ class GroqApi{
         ]
         request.httpBody = try? JSONSerialization.data(withJSONObject: body)
         
-        URLSession.shared.dataTask(with: request){ data, response, error in
+        URLSession.shared.dataTask(with: request){ data, _, _ in
             
             guard let data = data,
                   let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
@@ -41,13 +41,13 @@ class GroqApi{
             }
             completion(content.trimmingCharacters(in: .whitespacesAndNewlines))
         }.resume()
-        print("Api key: \(groqApiKey)")
     }
 
-    func buildExplanationPrompt(op: String, num1: Double, num2: Double) -> String {
+    // use full words for the parameters - eg valueA and valueB
+    func buildExplanationPrompt(using operation: String, num1: Double, num2: Double) -> String {
         let symbol: String
 
-        switch op {
+        switch operation {
         case "+":
             symbol = "+"
             return "Can you explain \(Int(num1)) \(symbol) \(Int(num2)) to a person?"
@@ -75,9 +75,9 @@ class GroqApi{
         case "!":
             return "Explain what \(Int(num1)) factorial means and how to calculate it."
         case "π":
-            return "What is π and why is it used in math?"
+            return "Explain π and the expression π * \(num1)."
         case "e":
-            return "What is Euler’s number (e ≈ 2.718) and where is it used?"
+            return "What is Euler’s number (e ≈ 2.718) and the expression e * \(num1)."
         default:
             return "Explain this math."
         }
