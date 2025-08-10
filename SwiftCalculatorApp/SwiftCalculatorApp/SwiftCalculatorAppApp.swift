@@ -20,6 +20,7 @@ struct SwiftCalculatorAppApp: App {
 
 final class DependencyContainer {
     static let shared = DependencyContainer()
+    // this is a singleton 
 
     private init() {}
 
