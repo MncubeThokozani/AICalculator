@@ -9,53 +9,66 @@ import SwiftUI
 
 @main
 struct SwiftCalculatorAppApp: App {
+    let dependencyContainer = DependencyContainer.shared
+    
     var body: some Scene {
         WindowGroup {
-            DependencyContainer.shared.simpleCalculatorContainer.view
+            dependencyContainer.simpleCalculatorContainer.view
         }
     }
 }
-// this is an idea of what Dependency Injector Manager
-final class DependencyContainer{
+
+final class DependencyContainer {
     static let shared = DependencyContainer()
     
-    private init() { }
+    private init() {}
     
-    public var simpleCalculatorContainer: ViewProvider{
+    public var simpleCalculatorContainer: ViewProvider {
         SimpleCalculatorDependencyContainer()
     }
-    public var scientificCalculatorContainer: ViewProvider{
+    
+    public var scientificCalculatorContainer: ViewProvider {
         ScientificDependencyContainer()
     }
 }
-protocol ViewProvider{
+
+protocol ViewProvider {
     var view: AnyView { get }
 }
-final class ScientificDependencyContainer : ViewProvider{
+
+final class ScientificDependencyContainer: ViewProvider {
     public var view: AnyView{
         return AnyView(scientificView)
     }
-    public var scientificView: some View{
+    
+    public var scientificView: some View {
         ScientificView(scientificViewModel: scientificViewModel)
     }
-    public var scientificViewModel: ScientificViewModel{
+    
+    public var scientificViewModel: ScientificViewModel {
         ScientificViewModel()
     }
-    public var scientificCalculateUseCase : ScientificCalculatorUseCase{
+    
+    public var scientificCalculateUseCase: ScientificCalculatorUseCase {
         ScientificCalculatorUseCase()
     }
 }
-final class SimpleCalculatorDependencyContainer: ViewProvider{
+
+final class SimpleCalculatorDependencyContainer: ViewProvider {
+    
     public var view: AnyView{
         return AnyView(simpleCalculatorView)
     }
-    public var simpleCalculatorView : SimpleCalculatorView{
+    
+    public var simpleCalculatorView: SimpleCalculatorView {
         SimpleCalculatorView(calculateViewModel: calculateViewModel)
     }
-    public var calculateViewModel : CalculateViewModel{
+    
+    public var calculateViewModel: CalculateViewModel {
         CalculateViewModel()
     }
-    public var calculateUseCase: CalculateUseCase{
+    
+    public var calculateUseCase: CalculateUseCase {
         CalculateUseCase()
     }
 }

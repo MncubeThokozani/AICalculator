@@ -9,7 +9,7 @@ import Foundation
 import ConfettiSwiftUI
 
 struct SimpleCalculatorView: View {
-    @StateObject private var calculateViewModel : CalculateViewModel
+    @StateObject private var calculateViewModel: CalculateViewModel
     init(calculateViewModel: CalculateViewModel) {
         self._calculateViewModel = StateObject(wrappedValue: calculateViewModel)
     }
@@ -18,7 +18,6 @@ struct SimpleCalculatorView: View {
         NavigationStack {
             GeometryReader { geometry in
                 HStack {
-
                     Spacer()
                     NavigationLink {
                         ScientificView(scientificViewModel: ScientificViewModel())
@@ -29,42 +28,40 @@ struct SimpleCalculatorView: View {
                             .padding(10)
                     }
                 }
-                    
-                    VStack(spacing: 0) {
-                        HStack(spacing: 0) {
-                            AiFeatureView(operatorSymbol: calculateViewModel.lastOperator,
+                
+                VStack(spacing: 0) {
+                    HStack(spacing: 0) {
+                        AiFeatureView(operatorSymbol: calculateViewModel.lastOperator,
                                       input: calculateViewModel.lastVal2.map {String($0)} ?? "",
                                       value1: calculateViewModel.lastVal1,
                                       explanation: $calculateViewModel.explanationText)
-                            .frame(width: geometry.size.width * 0.6, height: geometry.size.height * 0.5)
-                            
-                            VStack(alignment: .trailing, spacing: 10) {
-                                
-                                Text(calculateViewModel.buildExpression())
-                                    .font(.system(size: 25, weight: .light))
-                                    .frame(maxWidth: .infinity, alignment: .trailing)
-                                
-                                Text(calculateViewModel.result)
-                                    .font(.system(size: 35, weight: .bold))
-                                    .foregroundColor(.blue)
-                                    .frame(maxWidth: .infinity, alignment: .trailing)
-                                    .confettiCannon(trigger: $calculateViewModel.showConfetti, colors: [.red, .blue, .green], repetitions: 3, repetitionInterval: 0.2)
-                                
-                                Spacer()
-                            }
-                            .padding()
-                            .frame(width: geometry.size.width * 0.4, height: geometry.size.height * 0.4)
-                        }
+                        .frame(width: geometry.size.width * 0.6, height: geometry.size.height * 0.5)
                         
-                        calculatorButtons
-                            .frame(height: geometry.size.height * 0.45)
-                            .padding()
+                        VStack(alignment: .trailing, spacing: 10) {
+                            
+                            Text(calculateViewModel.buildExpression())
+                                .font(.system(size: 25, weight: .light))
+                                .frame(maxWidth: .infinity, alignment: .trailing)
+                            
+                            Text(calculateViewModel.result)
+                                .font(.system(size: 35, weight: .bold))
+                                .foregroundColor(.blue)
+                                .frame(maxWidth: .infinity, alignment: .trailing)
+                                .confettiCannon(trigger: $calculateViewModel.showConfetti, colors: [.red, .blue, .green], repetitions: 3, repetitionInterval: 0.2)
+                            
+                            Spacer()
+                        }
+                        .padding()
+                        .frame(width: geometry.size.width * 0.4, height: geometry.size.height * 0.4)
                     }
+                    
+                    calculatorButtons
+                        .frame(height: geometry.size.height * 0.45)
+                        .padding()
                 }
             }
         }
-    
-    
+    }
     var calculatorButtons: some View {
         let buttons: [[String]] = [
             ["C", "%", "÷"],
@@ -92,8 +89,8 @@ struct SimpleCalculatorView: View {
     }
 }
 
-struct ContentView_Previews: PreviewProvider{
-    static var previews: some View{
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
         let calculateViewModel: CalculateViewModel = CalculateViewModel()
         SimpleCalculatorView(calculateViewModel: calculateViewModel)
     }

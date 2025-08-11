@@ -9,12 +9,16 @@ import SwiftUI
 enum Calculate {
     case Add, Subtract, Multiply, Divide, Percent
 }
+
 class CalculateUseCase {
     
     func calculate(value1: Double?, value2: Double?, sign: String) -> String {
-        guard let val1 = value1, let val2 = value2 else { return "Error" }
+        guard let val1 = value1, let val2 = value2 else {
+            return "Error"
+        }
         
         let operation: Calculate
+        
         switch sign {
         case "+": operation = .Add
         case "-": operation = .Subtract
@@ -25,7 +29,6 @@ class CalculateUseCase {
         }
         
         let result = evaluate(operator: operation, num1: val1, num2: val2)
-        
         let rounded = round(result * 100) / 100
         return String (format: "%.2f", rounded)
     }

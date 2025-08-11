@@ -8,7 +8,7 @@
 import SwiftUI
 import ConfettiSwiftUI
 
-class ScientificViewModel: ObservableObject{
+class ScientificViewModel: ObservableObject {
     @Published var input: String = ""
     @Published var result: String = ""
     @Published var value1: Double? = nil
@@ -19,17 +19,20 @@ class ScientificViewModel: ObservableObject{
     @Published var lastVal1: Double? = nil
     @Published var lastVal2: Double? = nil
     @Published var lastOperator: String? = nil
+    
     private let scientificCalculatorUseCase = ScientificCalculatorUseCase()
     private let aiApi = AIApi()
     
-    
-    
-    func buildExpression(value1: Double?, operator: String?, input: String) -> String{
+    func buildExpression(value1: Double?, operator: String?, input: String) -> String {
         var expression = ""
+        
         if let v1 = value1 {
             expression += v1.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(v1)) : String(format : "%.2f", v1)
         }
-        if let op = `operator` { expression += "\(op)" }
+        
+        if let op = `operator` {
+            expression += "\(op)"
+        }
         
         expression += input
         return expression
@@ -38,8 +41,11 @@ class ScientificViewModel: ObservableObject{
     func scientificHandleButton(_ symbol: String) {
         switch symbol {
         case "=":
-            guard let op = operators, let val1 = value1, !input.isEmpty,
-                  let val2 = Double(input) else {
+            guard
+                let op = operators,
+                let val1 = value1, !input.isEmpty,
+                let val2 = Double(input)
+            else {
                 result = "Error"
                 return
             }
@@ -85,7 +91,7 @@ class ScientificViewModel: ObservableObject{
             }
             
         case "Sin", "Cos", "Tan", "log", "√", "!":
-            let numStr = input.isEmpty ? result : input
+            let numStr = input.isEmpty ? result: input
             if let num = Double(numStr) {
                 lastOperator = symbol
                 lastVal1 = num

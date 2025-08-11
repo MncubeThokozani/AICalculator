@@ -19,10 +19,11 @@ class CalculateViewModel: ObservableObject {
     @Published var lastVal1: Double? = nil
     @Published var lastVal2: Double? = nil
     @Published var lastOperator: String? = nil
+    
     private let calculateUseCase = CalculateUseCase()
     private let aiApi = AIApi()
     
-    func buildExpression() -> String{
+    func buildExpression() -> String {
         var expression = ""
         if let v1 = value1 {
             expression += v1.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(v1)) : String(format : "%.2f", v1)
@@ -85,6 +86,7 @@ class CalculateViewModel: ObservableObject {
             input += symbol
         }
     }
+    
     func requestAIExplanation(for op: String, num1: Double, num2: Double = 0) {
         let prompt = aiApi.buildExplanationPrompt(using: op, num1: num1, num2: num2)
         

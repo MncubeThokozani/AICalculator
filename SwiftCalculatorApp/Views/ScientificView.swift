@@ -12,8 +12,9 @@ import ConfettiSwiftUI
 struct ScientificView: View {
     @StateObject private var scientificViewModel: ScientificViewModel
     init(scientificViewModel: ScientificViewModel) {
-        self._scientificViewModel = StateObject(wrappedValue: scientificViewModel) //DEPENDENCY INJECTION
+        self._scientificViewModel = StateObject(wrappedValue: scientificViewModel)
     }
+    
     var body: some View {
         NavigationStack {
             GeometryReader { geometry in
@@ -30,13 +31,19 @@ struct ScientificView: View {
                 }
                 VStack(spacing: 0) {
                     HStack(spacing: 0) {
-                        AiFeatureView(operatorSymbol: scientificViewModel.lastOperator,
-                                  input: scientificViewModel.lastVal2.map{String($0)} ?? "", value1: scientificViewModel.lastVal1 ,
-                                  explanation: $scientificViewModel.explanationText)
+                        AiFeatureView(
+                            operatorSymbol: scientificViewModel.lastOperator,
+                            input: scientificViewModel.lastVal2.map{String($0)} ?? "",
+                            value1: scientificViewModel.lastVal1,
+                            explanation: $scientificViewModel.explanationText)
                         .frame(width: geometry.size.width * 0.6, height: geometry.size.height * 0.5)
 
                         VStack(alignment: .trailing, spacing: 10) {
-                            Text(scientificViewModel.buildExpression(value1: scientificViewModel.value1, operator: scientificViewModel.operators, input: scientificViewModel.input))
+                            Text(
+                                scientificViewModel.buildExpression(
+                                value1: scientificViewModel.value1,
+                                operator: scientificViewModel.operators,
+                                input: scientificViewModel.input))
                                 .font(.system(size: 32, weight: .light))
                                 .frame(maxWidth: .infinity, alignment: .trailing)
 
@@ -44,14 +51,17 @@ struct ScientificView: View {
                                 .font(.system(size: 48, weight: .bold))
                                 .foregroundColor(.blue)
                                 .frame(maxWidth: .infinity, alignment: .trailing)
-                                .confettiCannon(trigger: $scientificViewModel.showConfetti, colors: [.red, .blue, .green], repetitions: 3, repetitionInterval: 0.2)
+                                .confettiCannon(
+                                    trigger: $scientificViewModel.showConfetti,
+                                    colors: [.red, .blue, .green],
+                                    repetitions: 3,
+                                    repetitionInterval: 0.2)
 
                             Spacer()
                         }
                         .padding()
                         .frame(width: geometry.size.width * 0.4, height: geometry.size.height * 0.4)
                     }
-
                     calculatorButtons
                         .frame(height: geometry.size.height * 0.45)
                         .padding()
@@ -88,8 +98,8 @@ struct ScientificView: View {
     }
 }
 
-struct ScientificCalculator_Previews: PreviewProvider{
-    static var previews: some View{
+struct ScientificCalculator_Previews: PreviewProvider {
+    static var previews: some View {
         let scientificViewModel: ScientificViewModel = ScientificViewModel()
         ScientificView(scientificViewModel: scientificViewModel)
     }
