@@ -11,8 +11,6 @@ enum ScientifcCalculator {
 }
 class ScientificCalculatorUseCase {
     
-    private let groqApi = GroqApi()
-    
     private func degreesToRadians(degree: Double) ->Double{
         return degree * .pi / 180
     }

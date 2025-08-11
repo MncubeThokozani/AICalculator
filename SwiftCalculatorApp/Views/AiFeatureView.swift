@@ -8,32 +8,23 @@ import SwiftUI
 import Foundation
 import ConfettiSwiftUI
 
-struct AiFeature: View {
-    // All of these should be private
-     var operatorSymbol: String?
-     var input: String
-     var value1: Double?
+struct AiFeatureView: View {
+    let operatorSymbol: String?
+    let input: String
+    let value1: Double?
     @Binding var explanation: String
-    // this should stay public
+    
     var body: some View {
         VStack {
             Text("Cartoon Math Explanation")
                 .font(.headline)
-
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(alignment: .top) {
-                        //initially had characters for each operator
-                    }
-                    .frame(maxWidth: 800, alignment: .leading)
-                }
-
                 ScrollView(.vertical, showsIndicators: true) {
                     Text(explanation)
                         .font(.footnote)
                         .padding()
                         .foregroundColor(.primary)
                 }
-                .frame(maxHeight: 300)
+                .frame(maxWidth: 300, maxHeight: 300)
                 .background(Color.white)
                 .cornerRadius(8)
                 .shadow(radius: 2)

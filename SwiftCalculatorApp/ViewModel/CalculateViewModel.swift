@@ -20,14 +20,14 @@ class CalculateViewModel: ObservableObject {
     @Published var lastVal2: Double? = nil
     @Published var lastOperator: String? = nil
     private let calculateUseCase = CalculateUseCase()
-    private let groqViewModel = GroqViewModel()
+    private let aiApi = AIApi()
     
-    func buildExpression(value1: Double?, operator: String?, input: String) -> String{
+    func buildExpression() -> String{
         var expression = ""
         if let v1 = value1 {
             expression += v1.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(v1)) : String(format : "%.2f", v1)
         }
-        if let op = `operator` { expression += "\(op)" }
+        if let op = `operators` { expression += "\(op)" }
         
         expression += input
         return expression
@@ -54,7 +54,7 @@ class CalculateViewModel: ObservableObject {
                 self.showConfetti = false
             }
 
-            groqViewModel.requestAIExplanation(for: op, num1: val1, num2: val2, explanationText: explanationText)
+            requestAIExplanation(for: op, num1: val1, num2: val2)
 
         case "C":
             input = ""
@@ -64,7 +64,7 @@ class CalculateViewModel: ObservableObject {
             operators = nil
             explanationText = "Waiting for maths"
 
-            groqViewModel.requestAIExplanation(for: operators ?? "", num1: value1 ?? 0.0, num2: value2 ?? 0.0, explanationText: explanationText)
+            requestAIExplanation(for: operators ?? "", num1: value1 ?? 0.0, num2: value2 ?? 0.0)
 
         case "⌫":
             if !input.isEmpty {
@@ -83,6 +83,15 @@ class CalculateViewModel: ObservableObject {
             }
         default:
             input += symbol
+        }
+    }
+    func requestAIExplanation(for op: String, num1: Double, num2: Double = 0) {
+        let prompt = aiApi.buildExplanationPrompt(using: op, num1: num1, num2: num2)
+        
+        aiApi.fetchGroqAi(prompt: prompt) { aiResponse in
+            DispatchQueue.main.async {
+               self.explanationText = aiResponse
+            }
         }
     }
 }

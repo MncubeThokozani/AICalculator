@@ -8,9 +8,8 @@
 import Foundation
 
 
-class GroqApi{
+class AIApi{
     private let groqApiKey = ProcessInfo.processInfo.environment["Groq_Api_Key"] ?? ""
-    
     
     func fetchGroqAi(prompt: String, completion: @escaping (String) -> Void) {
         let url = URL(string: "https://api.groq.com/openai/v1/chat/completions")!

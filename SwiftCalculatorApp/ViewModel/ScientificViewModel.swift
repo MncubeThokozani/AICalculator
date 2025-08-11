@@ -20,7 +20,9 @@ class ScientificViewModel: ObservableObject{
     @Published var lastVal2: Double? = nil
     @Published var lastOperator: String? = nil
     private let scientificCalculatorUseCase = ScientificCalculatorUseCase()
-    private let groqViewModel = GroqViewModel()
+    private let aiApi = AIApi()
+    
+    
     
     func buildExpression(value1: Double?, operator: String?, input: String) -> String{
         var expression = ""
@@ -54,7 +56,7 @@ class ScientificViewModel: ObservableObject{
                 self.showConfetti = false
             }
             
-           groqViewModel.requestAIExplanation(for: op, num1: val1, num2: val2, explanationText: explanationText)
+           requestAIExplanation(for: op, num1: val1, num2: val2)
             
         case "C":
             input = ""
@@ -64,7 +66,7 @@ class ScientificViewModel: ObservableObject{
             operators = nil
             explanationText = "Waiting for maths"
             
-            groqViewModel.requestAIExplanation(for: operators ?? "", num1: value1 ?? 0.0, num2: value2 ?? 0.0, explanationText: explanationText)
+            requestAIExplanation(for: operators ?? "", num1: value1 ?? 0.0, num2: value2 ?? 0.0)
             
         case "⌫":
             if !input.isEmpty {
@@ -91,9 +93,8 @@ class ScientificViewModel: ObservableObject{
                 
                 let calculated = scientificCalculatorUseCase.scientificCalculate(value1: num, value2: 0, sign: symbol)
                 result = calculated
-                //input = ""
                 
-                groqViewModel.requestAIExplanation(for: symbol, num1: num, explanationText: explanationText)
+                requestAIExplanation(for: symbol, num1: num)
             } else {
                 explanationText = "Please enter a number first!"
             }
@@ -104,9 +105,8 @@ class ScientificViewModel: ObservableObject{
             lastOperator = symbol
             lastVal1 = num
             lastVal2 = 0
-            //input = ""
             
-            groqViewModel.requestAIExplanation(for: symbol, num1: num, explanationText: explanationText)
+            requestAIExplanation(for: symbol, num1: num)
             
         case "e":
             let num = M_E
@@ -114,13 +114,23 @@ class ScientificViewModel: ObservableObject{
             lastOperator = symbol
             lastVal1 = num
             lastVal2 = 0
-            //input = ""
             
-            groqViewModel.requestAIExplanation(for: symbol, num1: num, explanationText: explanationText)
+            requestAIExplanation(for: symbol, num1: num)
             
         default:
             input += symbol
         }
     }
+    
+    func requestAIExplanation(for op: String, num1: Double, num2: Double = 0) {
+        let prompt = aiApi.buildExplanationPrompt(using: op, num1: num1, num2: num2)
+        
+        aiApi.fetchGroqAi(prompt: prompt) { aiResponse in
+            DispatchQueue.main.async {
+               self.explanationText = aiResponse
+            }
+        }
+    }
 }
+
 

@@ -11,7 +11,6 @@ import ConfettiSwiftUI
 
 struct ScientificView: View {
     @StateObject private var scientificViewModel: ScientificViewModel
-    @StateObject private var calculateViewModel: CalculateViewModel
     init(scientificViewModel: ScientificViewModel) {
         self._scientificViewModel = StateObject(wrappedValue: scientificViewModel) //DEPENDENCY INJECTION
     }
@@ -20,28 +19,23 @@ struct ScientificView: View {
             GeometryReader { geometry in
                 HStack {
                     Spacer()
-                    NavigationLink(destination: CalculateViewModel(calculateViewModel: calculateViewModel)) {
+                    NavigationLink {
+                        SimpleCalculatorView(calculateViewModel: CalculateViewModel())
+                    } label: {
                         Image("SimpleCalculator")
                             .resizable()
                             .frame(width: 40, height: 40)
                             .padding(.all, 10)
-                            
-                    }.navigationBarBackButtonHidden(true)
+                    }
                 }
                 VStack(spacing: 0) {
                     HStack(spacing: 0) {
-                        AiFeature(
-                            operatorSymbol: scientificViewModel.lastOperator,
-                            input: scientificViewModel.lastVal2.map { String($0) } ?? "",
-                            value1: scientificViewModel.lastVal1,
-                            explanation: $scientificViewModel.explanationText
-                        )
-                        .frame(width: geometry.size.width * 0.6, height: 
-geometry.size.height * 0.5)
+                        AiFeatureView(operatorSymbol: scientificViewModel.lastOperator,
+                                  input: scientificViewModel.lastVal2.map{String($0)} ?? "", value1: scientificViewModel.lastVal1 ,
+                                  explanation: $scientificViewModel.explanationText)
+                        .frame(width: geometry.size.width * 0.6, height: geometry.size.height * 0.5)
 
                         VStack(alignment: .trailing, spacing: 10) {
-                            
-
                             Text(scientificViewModel.buildExpression(value1: scientificViewModel.value1, operator: scientificViewModel.operators, input: scientificViewModel.input))
                                 .font(.system(size: 32, weight: .light))
                                 .frame(maxWidth: .infinity, alignment: .trailing)

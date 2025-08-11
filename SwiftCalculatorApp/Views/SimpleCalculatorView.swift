@@ -8,39 +8,39 @@ import SwiftUI
 import Foundation
 import ConfettiSwiftUI
 
-struct CalculatorView: View {
+struct SimpleCalculatorView: View {
     @StateObject private var calculateViewModel : CalculateViewModel
-    @StateObject private var scientificViewModel : ScientificViewModel
     init(calculateViewModel: CalculateViewModel) {
         self._calculateViewModel = StateObject(wrappedValue: calculateViewModel)
     }
+    
     var body: some View {
         NavigationStack {
             GeometryReader { geometry in
                 HStack {
+
                     Spacer()
-                    NavigationLink(destination = ScientificViewModel(scientificViewModel: scientificViewModel)) {
+                    NavigationLink {
+                        ScientificView(scientificViewModel: ScientificViewModel())
+                    } label: {
                         Image("Scientific")
                             .resizable()
                             .frame(width: 40, height: 40)
                             .padding(10)
                     }
-                    .navigationBarBackButtonHidden(true)
                 }
                     
                     VStack(spacing: 0) {
                         HStack(spacing: 0) {
-                            AiFeature(
-                                operatorSymbol: calculateViewModel.lastOperator,
-                                input: calculateViewModel.lastVal2.map { String($0) } ?? "",
-                                value1: calculateViewModel.lastVal1,
-                                explanation: $calculateViewModel.explanationText
-                            )
+                            AiFeatureView(operatorSymbol: calculateViewModel.lastOperator,
+                                      input: calculateViewModel.lastVal2.map {String($0)} ?? "",
+                                      value1: calculateViewModel.lastVal1,
+                                      explanation: $calculateViewModel.explanationText)
                             .frame(width: geometry.size.width * 0.6, height: geometry.size.height * 0.5)
                             
                             VStack(alignment: .trailing, spacing: 10) {
                                 
-                                Text(calculateViewModel.buildExpression(value1: calculateViewModel.value1, operator: calculateViewModel.operators, input: calculateViewModel.input))
+                                Text(calculateViewModel.buildExpression())
                                     .font(.system(size: 25, weight: .light))
                                     .frame(maxWidth: .infinity, alignment: .trailing)
                                 
@@ -95,6 +95,6 @@ struct CalculatorView: View {
 struct ContentView_Previews: PreviewProvider{
     static var previews: some View{
         let calculateViewModel: CalculateViewModel = CalculateViewModel()
-        CalculatorView(calculateViewModel: calculateViewModel)
+        SimpleCalculatorView(calculateViewModel: calculateViewModel)
     }
 }
