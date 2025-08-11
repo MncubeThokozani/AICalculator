@@ -37,7 +37,7 @@ protocol ViewProvider {
 }
 
 final class ScientificDependencyContainer: ViewProvider {
-    public var view: AnyView{
+    public var view: AnyView {
         return AnyView(scientificView)
     }
     
@@ -56,7 +56,7 @@ final class ScientificDependencyContainer: ViewProvider {
 
 final class SimpleCalculatorDependencyContainer: ViewProvider {
     
-    public var view: AnyView{
+    public var view: AnyView {
         return AnyView(simpleCalculatorView)
     }
     
