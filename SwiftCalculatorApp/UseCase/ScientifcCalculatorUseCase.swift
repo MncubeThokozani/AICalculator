@@ -98,9 +98,7 @@ class ScientificCalculatorUseCase {
         case .SquareRoot:
             return num1 >= 0 ? sqrt(num1) : 0.0
         }
-        
     }
-    
 }
 
 

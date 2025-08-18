@@ -49,9 +49,6 @@ class CalculateUseCase {
             
         case .Percent:
             return (num1 / num2) * 100
-            
         }
-        
     }
-    
 }
