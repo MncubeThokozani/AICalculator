@@ -9,51 +9,59 @@ import SwiftUI
 import Foundation
 import ConfettiSwiftUI
 
-struct ScientificCalculator: View {
-    @StateObject private var calculator = Calculator()
+struct ScientificView: View {
+    @StateObject private var scientificViewModel: ScientificViewModel
+    init(scientificViewModel: ScientificViewModel) {
+        self._scientificViewModel = StateObject(wrappedValue: scientificViewModel)
+    }
     
     var body: some View {
         NavigationStack {
             GeometryReader { geometry in
                 HStack {
                     Spacer()
-                    NavigationLink(destination: ContentView()) {
+                    NavigationLink {
+                        SimpleCalculatorView(calculateViewModel: CalculateViewModel())
+                    } label: {
                         Image("SimpleCalculator")
                             .resizable()
                             .frame(width: 40, height: 40)
                             .padding(.all, 10)
-                            
-                    }.navigationBarBackButtonHidden(true)
+                    }
                 }
                 VStack(spacing: 0) {
                     HStack(spacing: 0) {
-                        VisualMathScene(
-                            operatorSymbol: calculator.lastOperator,
-                            input: calculator.lastVal2.map { String($0) } ?? "",
-                            value1: calculator.lastVal1,
-                            explanation: $calculator.explanationText
-                        )
+                        AiFeatureView(
+                            operatorSymbol: scientificViewModel.lastOperator,
+                            input: scientificViewModel.lastVal2.map{String($0)} ?? "",
+                            value1: scientificViewModel.lastVal1,
+                            explanation: $scientificViewModel.explanationText)
                         .frame(width: geometry.size.width * 0.6, height: geometry.size.height * 0.5)
 
                         VStack(alignment: .trailing, spacing: 10) {
-                            
-
-                            Text(buildExpression(value1: calculator.value1, operator: calculator.operators, input: calculator.input))
+                            Text(
+                                scientificViewModel.buildExpression(
+                                value1: scientificViewModel.value1,
+                                operator: scientificViewModel.operators,
+                                input: scientificViewModel.input))
                                 .font(.system(size: 32, weight: .light))
                                 .frame(maxWidth: .infinity, alignment: .trailing)
 
-                            Text(calculator.result)
+                            Text(scientificViewModel.result)
                                 .font(.system(size: 48, weight: .bold))
                                 .foregroundColor(.blue)
                                 .frame(maxWidth: .infinity, alignment: .trailing)
-                                .confettiCannon(trigger: $calculator.showConfetti, colors: [.red, .blue, .green], repetitions: 3, repetitionInterval: 0.2)
+                                .confettiCannon(
+                                    trigger: $scientificViewModel.showConfetti,
+                                    colors: [.red, .blue, .green],
+                                    repetitions: 3,
+                                    repetitionInterval: 0.2)
 
                             Spacer()
                         }
                         .padding()
                         .frame(width: geometry.size.width * 0.4, height: geometry.size.height * 0.4)
                     }
-
                     calculatorButtons
                         .frame(height: geometry.size.height * 0.45)
                         .padding()
@@ -76,7 +84,7 @@ struct ScientificCalculator: View {
             ForEach(buttons, id: \.self) { row in
                 HStack(spacing: 10) {
                     ForEach(row, id: \.self) { symbol in
-                        Button(action: { calculator.handleButtonPress(symbol) }) {
+                        Button(action: { scientificViewModel.scientificHandleButton(symbol) }) {
                             Text(symbol)
                                 .font(.system(size: 20))
                                 .frame(maxWidth: .infinity, minHeight: 55)
@@ -90,9 +98,10 @@ struct ScientificCalculator: View {
     }
 }
 
-struct ScientificCalculator_Previews: PreviewProvider{
-    static var previews: some View{
-        ScientificCalculator()
+struct ScientificCalculator_Previews: PreviewProvider {
+    static var previews: some View {
+        let scientificViewModel: ScientificViewModel = ScientificViewModel()
+        ScientificView(scientificViewModel: scientificViewModel)
     }
 }
 

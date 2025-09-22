@@ -8,31 +8,23 @@ import SwiftUI
 import Foundation
 import ConfettiSwiftUI
 
-struct VisualMathScene: View {
-    var operatorSymbol: String?
-    var input: String
-    var value1: Double?
+struct AiFeatureView: View {
+    let operatorSymbol: String?
+    let input: String
+    let value1: Double?
     @Binding var explanation: String
-
+    
     var body: some View {
         VStack {
             Text("Cartoon Math Explanation")
                 .font(.headline)
-
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(alignment: .top) {
-                        //initially had characters for each operator
-                    }
-                    .frame(maxWidth: 800, alignment: .leading)
-                }
-
                 ScrollView(.vertical, showsIndicators: true) {
                     Text(explanation)
                         .font(.footnote)
                         .padding()
-                        .foregroundColor(.black)
+                        .foregroundColor(.primary)
                 }
-                .frame(maxHeight: 300)
+                .frame(maxWidth: 300, maxHeight: 300)
                 .background(Color.white)
                 .cornerRadius(8)
                 .shadow(radius: 2)
@@ -43,34 +35,47 @@ struct VisualMathScene: View {
         .cornerRadius(10)
     }
     
-    func backgroundColor (for op: String) -> Color{
+    func backgroundColor (for op: String) -> Color {
         switch op{
         case "+":
             return Color.pink.opacity(1)
+            
         case "-":
             return Color.blue.opacity(1)
+            
         case "x":
             return Color.orange.opacity(1)
+            
         case "÷":
             return Color.teal.opacity(1)
+            
         case "%":
             return Color.purple.opacity(1)
+            
         case "Sin":
             return Color.red.opacity(1)
+            
         case "Cos":
             return Color.green.opacity(1)
+            
         case "Tan":
             return Color.yellow.opacity(1)
+            
         case "!":
             return Color.indigo.opacity(1)
+            
         case "log":
             return Color.mint.opacity(1)
+            
         case "√":
             return Color.cyan.opacity(1)
+            
         case "π":
             return Color.black.opacity(1)
+            
         case "e":
             return Color.brown.opacity(1)
+            
         default: return Color.gray.opacity(1)
         }
     }
