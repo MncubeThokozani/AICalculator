@@ -1,3 +1,11 @@
+
+
+https://github.com/user-attachments/assets/9b4d19dc-90fb-4a6d-897f-8c733030b367
+
+
+
+
+
 # Swift Calculator App
 
 An iOS calculator built with Swift and SwiftUI that combines everyday calculations, scientific functions, and AI-generated maths explanations.
@@ -39,6 +47,10 @@ The app displays calculation results alongside friendly explanations, helping us
 
 
 <img width="512" height="512" alt="Pasted 2026-11-30 at 12 44 37 PM" src="https://github.com/user-attachments/assets/1b7614e3-4dc9-47f4-a3c5-cc82a5e082cc" />
+
+
+
+https://github.com/user-attachments/assets/4f9b5755-81d6-436b-8f27-943926b4f7ac
 
 
 
